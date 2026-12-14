@@ -1,7 +1,6 @@
-# Optimizing Option Descriptions for Decision Models: code and data
+# Prompt Optimization for Decision Models: code and data
 
-This repository holds the code and data for the paper **"Optimizing Option Descriptions for Decision Models: A
-Practical Setup for Open Prompt Optimizers"** by Benjamin Jacob Bodner.
+This repository holds the code and data for the paper **"Prompt Optimization for Decision Models"** by Benjamin Jacob Bodner.
 
 The paper connects ten open prompt optimizers to a decision model: a model that reads a request and a list of named
 options, each with a one-line description, and returns a probability for every option. The optimizers rewrite the
@@ -206,8 +205,8 @@ files keep the licences of the datasets they come from (see Data).
 ## Citation
 
 ```
-@misc{bodner2026optiondescriptions,
-  title  = {Optimizing Option Descriptions for Decision Models: A Practical Setup for Open Prompt Optimizers},
+@misc{bodner2026promptoptdm,
+  title  = {Prompt Optimization for Decision Models},
   author = {Bodner, Benjamin Jacob},
   year   = {2026},
   url    = {https://github.com/BjBodner/decision-model-prompt-optimizers}
