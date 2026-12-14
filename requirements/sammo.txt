@@ -1,0 +1,4 @@
+# SAMMO in its own environment (Python 3.12); it needs numpy 1.x.
+sammo==0.3.3
+numpy==1.26.4
+pyglove==0.4.5

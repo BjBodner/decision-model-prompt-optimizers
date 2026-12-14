@@ -1,0 +1,27 @@
+{
+ "gepa": {
+  "eval_rejected": 27,
+  "eval_rejected_instr150": 23,
+  "eval_rejected_desc30": 4,
+  "proposals": 150,
+  "rejected_share_pct": 18.0
+ },
+ "textgrad": {
+  "reverted_field": 102,
+  "reverted_field_instr150": 95,
+  "steps": 150,
+  "kept": 44,
+  "no_valid_change": 1,
+  "reverted_field_desc30": 6,
+  "reverted_field_copy": 1
+ },
+ "trace": {
+  "reverted_field": 201,
+  "reverted_field_desc30": 96,
+  "steps": 150,
+  "kept": 32,
+  "no_valid_change": 23,
+  "reverted_field_instr150": 103,
+  "reverted_field_copy": 2
+ }
+}

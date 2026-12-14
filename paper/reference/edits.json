@@ -1,0 +1,140 @@
+{
+ "mtop": {
+  "reapo": {
+   "descriptions_changed": 39,
+   "instruction_changed": true
+  },
+  "fapo": {
+   "descriptions_changed": 21,
+   "instruction_changed": false
+  },
+  "textgrad": {
+   "descriptions_changed": 12,
+   "instruction_changed": true
+  },
+  "trace": {
+   "descriptions_changed": 6,
+   "instruction_changed": true
+  },
+  "gepa": {
+   "descriptions_changed": 9,
+   "instruction_changed": false
+  },
+  "mipro": {
+   "descriptions_changed": 0,
+   "instruction_changed": true
+  }
+ },
+ "b77": {
+  "reapo": {
+   "descriptions_changed": 43,
+   "instruction_changed": false
+  },
+  "fapo": {
+   "descriptions_changed": 0,
+   "instruction_changed": false
+  },
+  "textgrad": {
+   "descriptions_changed": 10,
+   "instruction_changed": false
+  },
+  "trace": {
+   "descriptions_changed": 10,
+   "instruction_changed": true
+  },
+  "gepa": {
+   "descriptions_changed": 4,
+   "instruction_changed": true
+  },
+  "mipro": {
+   "descriptions_changed": 0,
+   "instruction_changed": false
+  }
+ },
+ "clinc": {
+  "reapo": {
+   "descriptions_changed": 39,
+   "instruction_changed": true
+  },
+  "fapo": {
+   "descriptions_changed": 19,
+   "instruction_changed": false
+  },
+  "textgrad": {
+   "descriptions_changed": 20,
+   "instruction_changed": true
+  },
+  "trace": {
+   "descriptions_changed": 9,
+   "instruction_changed": true
+  },
+  "gepa": {
+   "descriptions_changed": 2,
+   "instruction_changed": false
+  },
+  "mipro": {
+   "descriptions_changed": 0,
+   "instruction_changed": false
+  }
+ },
+ "massive": {
+  "reapo": {
+   "descriptions_changed": 41,
+   "instruction_changed": true
+  },
+  "fapo": {
+   "descriptions_changed": 6,
+   "instruction_changed": false
+  },
+  "textgrad": {
+   "descriptions_changed": 12,
+   "instruction_changed": true
+  },
+  "trace": {
+   "descriptions_changed": 2,
+   "instruction_changed": true
+  },
+  "gepa": {
+   "descriptions_changed": 0,
+   "instruction_changed": false
+  },
+  "mipro": {
+   "descriptions_changed": 0,
+   "instruction_changed": false
+  }
+ },
+ "metatool": {
+  "reapo": {
+   "descriptions_changed": 122,
+   "instruction_changed": true
+  },
+  "fapo": {
+   "descriptions_changed": 33,
+   "instruction_changed": true
+  },
+  "textgrad": {
+   "descriptions_changed": 27,
+   "instruction_changed": true
+  },
+  "trace": {
+   "descriptions_changed": 17,
+   "instruction_changed": true
+  },
+  "gepa": {
+   "descriptions_changed": 8,
+   "instruction_changed": true
+  },
+  "mipro": {
+   "descriptions_changed": 0,
+   "instruction_changed": false
+  }
+ },
+ "mean_share_changed_pct": {
+  "reapo": 49.2,
+  "fapo": 11.6,
+  "textgrad": 14.1,
+  "trace": 7.2,
+  "gepa": 3.7,
+  "mipro": 0.0
+ }
+}

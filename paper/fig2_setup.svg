@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400pt" height="300pt" role="img"
+     aria-label="The setup shared by every optimizer: per-dataset data splits, the request fields each optimizer may edit, the search loop with its rule check and acceptance tests, and a real MetaTool example where ReAPO's rewrite of two tool descriptions moves a request from the wrong tool to the right one."
+     font-family="Arial, Helvetica, sans-serif" fill="#1A1A1A">
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L8,4 L0,8 z" fill="#3A3A3A"/>
+    </marker>
+  </defs>
+
+  <!-- ===================== headings ===================== -->
+  <text x="2" y="9" font-size="7.5" font-weight="bold">A <tspan font-weight="normal">Data splits (per dataset)</tspan></text>
+  <text x="108" y="9" font-size="7.5" font-weight="bold">B <tspan font-weight="normal">Fields of a decision request</tspan></text>
+  <text x="256" y="9" font-size="7.5" font-weight="bold">C <tspan font-weight="normal">Search loop and acceptance tests</tspan></text>
+
+  <!-- ===================== A. data splits ===================== -->
+  <rect x="2" y="16" width="96" height="31" rx="3" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="0.8"/>
+  <text x="7" y="26" font-size="7" font-weight="bold">Training · 500</text>
+  <text x="7" y="35" font-size="6.2" fill="#3A3A3A">optimizer reads inputs,</text>
+  <text x="7" y="42.5" font-size="6.2" fill="#3A3A3A">predictions and errors</text>
+
+  <rect x="2" y="52" width="96" height="31" rx="3" fill="#E69F00" fill-opacity="0.18" stroke="#E69F00" stroke-width="0.8"/>
+  <text x="7" y="62" font-size="7" font-weight="bold">Validation · 300</text>
+  <text x="7" y="71" font-size="6.2" fill="#3A3A3A">accuracy only: accepts or</text>
+  <text x="7" y="78.5" font-size="6.2" fill="#3A3A3A">selects candidates</text>
+
+  <line x1="2" y1="91" x2="98" y2="91" stroke="#858585" stroke-width="0.6" stroke-dasharray="2 2"/>
+  <text x="50" y="99" font-size="5.8" fill="#5C5C5C" text-anchor="middle" font-style="italic">not used while optimizing</text>
+
+  <rect x="2" y="104" width="96" height="25" rx="3" fill="#F2F2F2" stroke="#858585" stroke-width="0.8"/>
+  <text x="7" y="114" font-size="7" font-weight="bold">Held-out test · 1,000</text>
+  <text x="7" y="123" font-size="6.2" fill="#3A3A3A">scored once, after the run</text>
+
+  <rect x="2" y="133" width="96" height="25" rx="3" fill="#F2F2F2" stroke="#858585" stroke-width="0.8"/>
+  <text x="7" y="143" font-size="7" font-weight="bold">Fresh test · 1,000</text>
+  <text x="7" y="152" font-size="6.2" fill="#3A3A3A">re-tests the final sets</text>
+
+  <!-- ===================== B. request fields ===================== -->
+  <rect x="108" y="16" width="138" height="70" rx="3" fill="#FAFAFA" stroke="#858585" stroke-width="0.8"/>
+  <text x="113" y="26" font-size="6.6" font-weight="bold">Instruction</text>
+  <rect x="181" y="19.5" width="61" height="9" rx="2" fill="#009E73" fill-opacity="0.18" stroke="#009E73" stroke-width="0.5"/>
+  <text x="211.5" y="26" font-size="5.6" text-anchor="middle" fill="#00563F">editable · ≤150 words</text>
+  <text x="113" y="35.5" font-size="6" fill="#3A3A3A" font-style="italic">“Which tool should the assistant use</text>
+  <text x="113" y="42.5" font-size="6" fill="#3A3A3A" font-style="italic">for this user request?”</text>
+
+  <text x="113" y="53" font-size="6.6" font-weight="bold">Options <tspan font-weight="normal" font-size="6" fill="#3A3A3A">(name : description)</tspan></text>
+  <rect x="113" y="56.5" width="45" height="9" rx="2" fill="#E6E6E6" stroke="#858585" stroke-width="0.5"/>
+  <text x="135.5" y="63" font-size="5.8" text-anchor="middle">FinanceTool</text>
+  <rect x="161" y="56.5" width="81" height="9" rx="2" fill="#009E73" fill-opacity="0.18" stroke="#009E73" stroke-width="0.5"/>
+  <text x="201.5" y="63" font-size="5.6" text-anchor="middle" fill="#00563F">description · ≤30 words</text>
+  <rect x="113" y="68" width="45" height="9" rx="2" fill="#E6E6E6" stroke="#858585" stroke-width="0.5"/>
+  <text x="135.5" y="74.5" font-size="5.8" text-anchor="middle">blockatlas</text>
+  <rect x="161" y="68" width="81" height="9" rx="2" fill="#009E73" fill-opacity="0.18" stroke="#009E73" stroke-width="0.5"/>
+  <text x="201.5" y="74.5" font-size="5.6" text-anchor="middle" fill="#00563F">description · ≤30 words</text>
+  <text x="135.5" y="83" font-size="5.4" text-anchor="middle" fill="#5C5C5C">name fixed</text>
+  <text x="201.5" y="83" font-size="5.4" text-anchor="middle" fill="#5C5C5C">… 60–199 options per dataset</text>
+
+  <line x1="177" y1="87" x2="177" y2="94" stroke="#3A3A3A" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <rect x="108" y="96" width="138" height="20" rx="3" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.8"/>
+  <text x="177" y="104.5" font-size="6.6" font-weight="bold" text-anchor="middle">Decision model (Jev 1.14)</text>
+  <text x="177" y="112" font-size="5.8" text-anchor="middle" fill="#3A3A3A">returns a probability for every option</text>
+
+  <!-- who edits what -->
+  <text x="108" y="126" font-size="5.8" font-weight="bold">Optimizer</text>
+  <text x="196" y="126" font-size="5.8" font-weight="bold" text-anchor="middle">Instr.</text>
+  <text x="227" y="126" font-size="5.8" font-weight="bold" text-anchor="middle">Descriptions</text>
+  <line x1="108" y1="128.5" x2="246" y2="128.5" stroke="#858585" stroke-width="0.5"/>
+  <text x="108" y="136" font-size="5.8">MIPROv2</text>
+  <text x="196" y="136" font-size="5.8" text-anchor="middle">✓</text>
+  <text x="227" y="136" font-size="5.8" text-anchor="middle">–</text>
+  <text x="108" y="144" font-size="5.8">GEPA, TextGrad, Trace</text>
+  <text x="196" y="144" font-size="5.8" text-anchor="middle">✓</text>
+  <text x="227" y="144" font-size="5.8" text-anchor="middle">2 per step</text>
+  <text x="108" y="152" font-size="5.8">ReAPO, FAPO</text>
+  <text x="196" y="152" font-size="5.8" text-anchor="middle">✓</text>
+  <text x="227" y="152" font-size="5.8" text-anchor="middle">all</text>
+  <line x1="108" y1="155" x2="246" y2="155" stroke="#858585" stroke-width="0.5"/>
+
+  <!-- ===================== C. search loop ===================== -->
+  <rect x="256" y="16" width="134" height="20" rx="3" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="0.8"/>
+  <text x="261" y="24.5" font-size="6.6" font-weight="bold">1 Propose</text>
+  <text x="261" y="32" font-size="5.8" fill="#3A3A3A">new text from training errors (Sonnet 5.5)</text>
+
+  <line x1="323" y1="36.5" x2="323" y2="41.5" stroke="#3A3A3A" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <rect x="256" y="43" width="134" height="28" rx="3" fill="#FAFAFA" stroke="#858585" stroke-width="0.8"/>
+  <text x="261" y="51.5" font-size="6.6" font-weight="bold">2 Rule check</text>
+  <text x="261" y="59" font-size="5.8" fill="#3A3A3A">word limits; no 5-word copy from training</text>
+  <text x="261" y="66.5" font-size="5.8" fill="#D55E00">violation: scored 0 or reverted</text>
+
+  <line x1="323" y1="71.5" x2="323" y2="76.5" stroke="#3A3A3A" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <rect x="256" y="78" width="134" height="57" rx="3" fill="#E69F00" fill-opacity="0.14" stroke="#E69F00" stroke-width="0.8"/>
+  <text x="261" y="86.5" font-size="6.6" font-weight="bold">3 Accept test <tspan font-weight="normal" font-size="5.8" fill="#3A3A3A">(else revert)</tspan></text>
+  <text x="261" y="95" font-size="5.6"><tspan font-weight="bold">TextGrad, Trace:</tspan> validation ≥ best so far</text>
+  <text x="261" y="102.5" font-size="5.6"><tspan font-weight="bold">GEPA:</tspan> better on its minibatch, then</text>
+  <text x="267" y="109" font-size="5.6">scored on validation; best returned</text>
+  <text x="261" y="116.5" font-size="5.6"><tspan font-weight="bold">MIPROv2:</tspan> best validated instruction</text>
+  <text x="261" y="123.5" font-size="5.6"><tspan font-weight="bold">FAPO:</tspan> train ≥ best, then validation ≥ best</text>
+  <text x="261" y="130" font-size="5.6"><tspan font-weight="bold">ReAPO:</tspan> best round on training items</text>
+
+  <!-- loop back -->
+  <path d="M390,105 L396,105 L396,26 L391.5,26" fill="none" stroke="#3A3A3A" stroke-width="0.8" marker-end="url(#arrow)"/>
+
+  <rect x="256" y="139" width="140" height="21" rx="3" fill="#F2F2F2" stroke="#858585" stroke-width="0.8"/>
+  <text x="261" y="147.5" font-size="5.8"><tspan font-weight="bold">Stop:</tspan> 30 steps (library optimizers),</text>
+  <text x="261" y="155" font-size="5.8">5 rounds (ReAPO); search calls ≤ $3 per run</text>
+
+  <!-- ===================== D. real example ===================== -->
+  <line x1="2" y1="165.5" x2="398" y2="165.5" stroke="#C8C8C8" stroke-width="0.6"/>
+  <text x="2" y="175" font-size="7.5" font-weight="bold">D <tspan font-weight="normal">A real held-out request (MetaTool, 199 tools): the one-line descriptions against ReAPO’s set</tspan></text>
+
+  <!-- request -->
+  <rect x="2" y="182" width="88" height="66" rx="3" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.8"/>
+  <text x="7" y="191" font-size="6.6" font-weight="bold">Request</text>
+  <text x="7" y="200.5" font-size="6.2" font-style="italic">“Can you provide me with</text>
+  <text x="7" y="208" font-size="6.2" font-style="italic">the latest cryptocurrency</text>
+  <text x="7" y="215.5" font-size="6.2" font-style="italic">market data?”</text>
+  <text x="7" y="230" font-size="6.2" fill="#3A3A3A">Correct tool:</text>
+  <text x="7" y="238" font-size="6.6" font-weight="bold" fill="#00563F">FinanceTool</text>
+
+  <!-- before -->
+  <rect x="98" y="182" width="145" height="66" rx="3" fill="#FAFAFA" stroke="#858585" stroke-width="0.8"/>
+  <text x="103" y="191" font-size="6.6" font-weight="bold">Before: one-line descriptions</text>
+  <text x="103" y="201" font-size="6.2" font-weight="bold">FinanceTool</text>
+  <text x="238" y="201" font-size="6.2" text-anchor="end">p = 0.23</text>
+  <text x="103" y="208.5" font-size="5.8" fill="#3A3A3A">Financial market data, stocks, and investment</text>
+  <text x="103" y="215.5" font-size="5.8" fill="#3A3A3A">information.</text>
+  <text x="103" y="226" font-size="6.2" font-weight="bold" fill="#D55E00">blockatlas</text>
+  <text x="238" y="226" font-size="6.2" text-anchor="end" fill="#D55E00" font-weight="bold">p = 0.66 ✗ chosen</text>
+  <text x="103" y="233.5" font-size="5.8" fill="#3A3A3A">Requests for blockchain or cryptocurrency data</text>
+  <text x="103" y="240.5" font-size="5.8" fill="#3A3A3A">and on-chain information.</text>
+
+  <line x1="244" y1="215" x2="250" y2="215" stroke="#3A3A3A" stroke-width="0.8" marker-end="url(#arrow)"/>
+
+  <!-- after -->
+  <rect x="252" y="182" width="146" height="66" rx="3" fill="#009E73" fill-opacity="0.08" stroke="#009E73" stroke-width="0.8"/>
+  <text x="257" y="191" font-size="6.6" font-weight="bold">After: ReAPO’s set</text>
+  <text x="257" y="201" font-size="6.2" font-weight="bold" fill="#00563F">FinanceTool</text>
+  <text x="393" y="201" font-size="6.2" text-anchor="end" fill="#00563F" font-weight="bold">p &gt; 0.99 ✓ chosen</text>
+  <text x="257" y="208.5" font-size="5.8" fill="#3A3A3A">Stocks, markets, cryptocurrencies, NFT collections,</text>
+  <text x="257" y="215.5" font-size="5.8" fill="#3A3A3A">market value, rankings, and finance news.</text>
+  <text x="257" y="226" font-size="6.2" font-weight="bold">blockatlas</text>
+  <text x="393" y="226" font-size="6.2" text-anchor="end">p &lt; 0.01</text>
+  <text x="257" y="233.5" font-size="5.8" fill="#3A3A3A">Demographic, census, and population statistics</text>
+  <text x="257" y="240.5" font-size="5.8" fill="#3A3A3A">for countries, states, or cities.</text>
+
+  <!-- takeaway -->
+  <text x="2" y="261" font-size="6.2" fill="#3A3A3A">The one-line description guessed blockatlas’s scope from its name; its training requests ask for census data</text>
+  <text x="2" y="269.5" font-size="6.2" fill="#3A3A3A">(“I want to know the median income in San Francisco.”). ReAPO read those errors and rewrote both descriptions.</text>
+  <text x="2" y="278" font-size="6.2" fill="#3A3A3A">Of the 61 held-out requests for these two tools, the one-line set gets 23 right and ReAPO’s set 56</text>
+  <text x="2" y="286.5" font-size="6.2" fill="#3A3A3A">(ReAPO also rewrote the instruction). Over all 199 tools: 58.6% → 74.2% held-out accuracy.</text>
+</svg>

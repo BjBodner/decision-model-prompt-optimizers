@@ -1,0 +1,47 @@
+# @package _global_
+# ReAPO target for the description study (adapters/reapo_adapter.py copies this into the gym project).
+version: base
+
+metadata:
+  name: "Banking77 decision model (Jev 1.14)"
+  version: "1.0.0"
+  description: >-
+    Not an LLM agent: a fixed decision model that reads ONE instruction (the system prompt) and the
+    77 Banking77 options, each shown as `name: description` (the user prompt, one option per line),
+    and returns a probability for every option; its top option is the chosen intent. Only the text
+    it reads can be optimized: the instruction (system prompt, at most 150 words) and the 77
+    descriptions (user prompt). Keep every line as `name: description` with the option name
+    unchanged; at most 30 words per description; no example requests; never copy 5 or more
+    consecutive words from a training request. A prompt that breaks a rule is rejected and scores 0
+    on every datapoint. Score = accuracy (chosen option == gold option).
+  tags:
+    - fw2
+
+loop: fw2loop.g   # = agents_gym_core.loops.callable_loop.create_callable_graph (short: Windows path length)
+
+agent:
+  entrypoint: core::adapter.py:run
+  system_prompt: core::prompts/system_prompt.md
+  user_prompt: core::prompts/user_prompt.md
+  input_schema:
+    fields:
+      request:
+        type: str
+        description: "A customer's banking request."
+      item_id:
+        type: int
+        description: "Index of the request in the study's Banking77 data (used by the scorer)."
+  output_schema:
+    fields:
+      intent:
+        type: str
+        description: "The option the decision model ranks first."
+      p_gold:
+        type: float
+        description: "Probability the decision model gives the gold option."
+      note:
+        type: str
+        description: "Scorer note: rule violations, parse problems, or empty."
+  evaluation_sets:
+    - core::evaluations/eval-sets/evaluation-set-b77dm_train.json
+  tools: []

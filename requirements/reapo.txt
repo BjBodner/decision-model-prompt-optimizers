@@ -1,0 +1,5 @@
+# ReAPO (agents-gym-core) in its own environment (Python 3.12). The gym calls back into this repository's scorer
+# through DOPT_SCORER_PYTHON, an environment with requirements/core.txt.
+agents_gym_core @ git+https://github.com/UiPath/agents-gym-core@82b3e722583e7f8d1bd64ca1c85a8bd57ae72f03
+langchain==1.4.6
+langchain-core==1.6.11

@@ -1,0 +1,5 @@
+# The scorer, the data tools and the paper scripts (Python 3.12).
+numpy==2.5.5
+pyarrow==26.0.1
+matplotlib==3.11.2
+pytest==9.2.0

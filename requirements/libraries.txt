@@ -1,0 +1,7 @@
+# GEPA, TextGrad, Trace, MIPROv2 (DSPy), ProTeGi and GEPA-2026, all in one environment (Python 3.12).
+-r core.txt
+gepa==0.1.4
+textgrad==0.1.8
+trace-opt==0.1.3.8
+dspy==3.5.0
+litellm==1.113.0

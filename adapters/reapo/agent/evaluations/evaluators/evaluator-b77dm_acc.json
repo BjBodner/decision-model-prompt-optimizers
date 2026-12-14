@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "id": "b77dm_acc",
+  "description": "1 if the decision model's top option is the gold option (the study's scorer decides), else 0",
+  "evaluatorTypeId": "DecisionAccuracyEvaluator",
+  "evaluatorSchema": "file://b77dm_evaluators.py:DecisionAccuracyEvaluator",
+  "evaluatorConfig": {
+    "name": "DecisionAccuracyEvaluator",
+    "defaultEvaluationCriteria": null
+  }
+}

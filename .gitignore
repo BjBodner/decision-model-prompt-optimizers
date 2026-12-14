@@ -1,0 +1,17 @@
+# run outputs, decision-model cache and spend ledger
+/runs/
+/cache/
+# rebuilt request texts (not redistributed)
+data/*/items.local.json
+# outputs of the paper scripts
+paper/derived/
+paper/figs/
+# secrets
+.env
+*.env
+*.key
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+/logs/

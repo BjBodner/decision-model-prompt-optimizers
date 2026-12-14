@@ -1,0 +1,4 @@
+# EvoPrompt through promptolution, in its own environment (Python 3.12).
+# promptolution v2.3.0 = github.com/automl/promptolution @ cd22002233d2829da1a1aadb425a4d8305f3dc65
+numpy==2.5.5
+promptolution @ git+https://github.com/automl/promptolution@cd22002233d2829da1a1aadb425a4d8305f3dc65

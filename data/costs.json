@@ -1,0 +1,203 @@
+{
+ "scope": "search phase only (held-out and fresh scoring excluded); decision model Jev 1.14",
+ "fields": {
+  "billed_usd": "decision-model dollars billed during search",
+  "billed_calls": "uncached decision-model calls during search",
+  "opt_llm_usd": "optimizer-LLM dollars (Claude Code, API-equivalent list price)",
+  "opt_llm_messages": "optimizer-LLM API messages"
+ },
+ "runs": {
+  "mipro": {
+   "mtop": {
+    "billed_usd": 0.2295,
+    "billed_calls": 1224,
+    "opt_llm_usd": 3.3746,
+    "opt_llm_messages": 41
+   },
+   "b77": {
+    "billed_usd": 0.0847,
+    "billed_calls": 628,
+    "opt_llm_usd": 3.3761,
+    "opt_llm_messages": 41
+   },
+   "clinc": {
+    "billed_usd": 0.1877,
+    "billed_calls": 926,
+    "opt_llm_usd": 4.0638,
+    "opt_llm_messages": 41
+   },
+   "massive": {
+    "billed_usd": 0.1197,
+    "billed_calls": 1228,
+    "opt_llm_usd": 5.3233,
+    "opt_llm_messages": 41
+   },
+   "metatool": {
+    "billed_usd": 0.0921,
+    "billed_calls": 339,
+    "opt_llm_usd": 3.8817,
+    "opt_llm_messages": 41
+   }
+  },
+  "gepa": {
+   "mtop": {
+    "billed_usd": 1.1745,
+    "billed_calls": 6347,
+    "opt_llm_usd": 2.9936,
+    "opt_llm_messages": 51
+   },
+   "b77": {
+    "billed_usd": 0.9193,
+    "billed_calls": 6801,
+    "opt_llm_usd": 1.3594,
+    "opt_llm_messages": 53
+   },
+   "clinc": {
+    "billed_usd": 1.2329,
+    "billed_calls": 6021,
+    "opt_llm_usd": 0.9308,
+    "opt_llm_messages": 37
+   },
+   "massive": {
+    "billed_usd": 0.7269,
+    "billed_calls": 7328,
+    "opt_llm_usd": 5.473,
+    "opt_llm_messages": 51
+   },
+   "metatool": {
+    "billed_usd": 2.096,
+    "billed_calls": 7679,
+    "opt_llm_usd": 5.9467,
+    "opt_llm_messages": 53
+   }
+  },
+  "textgrad": {
+   "mtop": {
+    "billed_usd": 1.4939,
+    "billed_calls": 7734,
+    "opt_llm_usd": 6.8734,
+    "opt_llm_messages": 144
+   },
+   "b77": {
+    "billed_usd": 1.2881,
+    "billed_calls": 9523,
+    "opt_llm_usd": 10.4619,
+    "opt_llm_messages": 174
+   },
+   "clinc": {
+    "billed_usd": 1.2684,
+    "billed_calls": 5963,
+    "opt_llm_usd": 8.9993,
+    "opt_llm_messages": 102
+   },
+   "massive": {
+    "billed_usd": 0.9466,
+    "billed_calls": 9124,
+    "opt_llm_usd": 9.2099,
+    "opt_llm_messages": 180
+   },
+   "metatool": {
+    "billed_usd": 2.7475,
+    "billed_calls": 9565,
+    "opt_llm_usd": 9.8437,
+    "opt_llm_messages": 180
+   }
+  },
+  "trace": {
+   "mtop": {
+    "billed_usd": 1.2317,
+    "billed_calls": 6498,
+    "opt_llm_usd": 2.2247,
+    "opt_llm_messages": 25
+   },
+   "b77": {
+    "billed_usd": 1.0263,
+    "billed_calls": 7544,
+    "opt_llm_usd": 2.2794,
+    "opt_llm_messages": 29
+   },
+   "clinc": {
+    "billed_usd": 1.2304,
+    "billed_calls": 5992,
+    "opt_llm_usd": 1.6319,
+    "opt_llm_messages": 19
+   },
+   "massive": {
+    "billed_usd": 0.7702,
+    "billed_calls": 7844,
+    "opt_llm_usd": 2.62,
+    "opt_llm_messages": 28
+   },
+   "metatool": {
+    "billed_usd": 2.0016,
+    "billed_calls": 7144,
+    "opt_llm_usd": 2.8146,
+    "opt_llm_messages": 30
+   }
+  },
+  "fapo": {
+   "mtop": {
+    "billed_usd": 2.8747,
+    "billed_calls": 15318,
+    "opt_llm_usd": 7.8774,
+    "opt_llm_messages": 149
+   },
+   "b77": {
+    "billed_usd": 0.7144,
+    "billed_calls": 5500,
+    "opt_llm_usd": 3.4583,
+    "opt_llm_messages": 90
+   },
+   "clinc": {
+    "billed_usd": 2.8759,
+    "billed_calls": 14300,
+    "opt_llm_usd": 7.0648,
+    "opt_llm_messages": 144
+   },
+   "massive": {
+    "billed_usd": 2.6651,
+    "billed_calls": 28000,
+    "opt_llm_usd": 9.7849,
+    "opt_llm_messages": 269
+   },
+   "metatool": {
+    "billed_usd": 2.9198,
+    "billed_calls": 10400,
+    "opt_llm_usd": 6.9517,
+    "opt_llm_messages": 114
+   }
+  },
+  "reapo": {
+   "mtop": {
+    "billed_usd": 0.5451,
+    "billed_calls": 2879,
+    "opt_llm_usd": 1.045,
+    "opt_llm_messages": 24
+   },
+   "b77": {
+    "billed_usd": 0.181,
+    "billed_calls": 1300,
+    "opt_llm_usd": 0.5178,
+    "opt_llm_messages": 19
+   },
+   "clinc": {
+    "billed_usd": 0.6392,
+    "billed_calls": 3094,
+    "opt_llm_usd": 0.7725,
+    "opt_llm_messages": 19
+   },
+   "massive": {
+    "billed_usd": 0.2917,
+    "billed_calls": 2800,
+    "opt_llm_usd": 0.9035,
+    "opt_llm_messages": 17
+   },
+   "metatool": {
+    "billed_usd": 0.7052,
+    "billed_calls": 2300,
+    "opt_llm_usd": 1.3049,
+    "opt_llm_messages": 23
+   }
+  }
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "_note": "Numbers as printed in the paper (rounded); check_reproduce.py compares derived/extra_stats.json with them to half a unit of the last printed digit.",
+ "table2_brier": {
+  "mtop": {
+   "names": 0.219,
+   "oneline": 0.164,
+   "mipro": 0.164,
+   "gepa": 0.131,
+   "trace": 0.121,
+   "textgrad": 0.117,
+   "fapo": 0.099,
+   "reapo": 0.106
+  },
+  "b77": {
+   "names": 0.306,
+   "oneline": 0.233,
+   "mipro": 0.233,
+   "gepa": 0.226,
+   "trace": 0.221,
+   "textgrad": 0.218,
+   "fapo": 0.233,
+   "reapo": 0.194
+  },
+  "clinc": {
+   "names": 0.108,
+   "oneline": 0.109,
+   "mipro": 0.109,
+   "gepa": 0.102,
+   "trace": 0.091,
+   "textgrad": 0.092,
+   "fapo": 0.066,
+   "reapo": 0.061
+  },
+  "massive": {
+   "names": 0.276,
+   "oneline": 0.234,
+   "mipro": 0.234,
+   "gepa": 0.234,
+   "trace": 0.233,
+   "textgrad": 0.222,
+   "fapo": 0.227,
+   "reapo": 0.204
+  },
+  "metatool": {
+   "names": 0.636,
+   "oneline": 0.603,
+   "mipro": 0.603,
+   "gepa": 0.556,
+   "trace": 0.549,
+   "textgrad": 0.555,
+   "fapo": 0.457,
+   "reapo": 0.394
+  }
+ },
+ "table6_transfer_per_dataset": {
+  "gemini": {
+   "mtop": {
+    "names": 85.3,
+    "oneline": 90.0,
+    "textgrad": 91.7,
+    "fapo": 93.6,
+    "reapo": 93.8
+   },
+   "b77": {
+    "names": 80.7,
+    "oneline": 84.5,
+    "textgrad": 85.4,
+    "fapo": 84.5,
+    "reapo": 87.3
+   },
+   "clinc": {
+    "names": 93.8,
+    "oneline": 92.7,
+    "textgrad": 92.7,
+    "fapo": 94.7,
+    "reapo": 94.9
+   },
+   "massive": {
+    "names": 85.3,
+    "oneline": 86.2,
+    "textgrad": 86.1,
+    "fapo": 85.8,
+    "reapo": 87.9
+   },
+   "metatool": {
+    "names": 59.1,
+    "oneline": 60.1,
+    "textgrad": 63.0,
+    "fapo": 70.6,
+    "reapo": 74.3
+   }
+  },
+  "pplx13": {
+   "mtop": {
+    "names": 96.3,
+    "oneline": 96.5,
+    "textgrad": 96.1,
+    "fapo": 96.8,
+    "reapo": 96.7
+   },
+   "b77": {
+    "names": 92.3,
+    "oneline": 91.6,
+    "textgrad": 91.7,
+    "fapo": 91.6,
+    "reapo": 91.6
+   },
+   "clinc": {
+    "names": 97.8,
+    "oneline": 96.2,
+    "textgrad": 96.3,
+    "fapo": 97.9,
+    "reapo": 97.8
+   },
+   "massive": {
+    "names": 91.6,
+    "oneline": 91.5,
+    "textgrad": 91.0,
+    "fapo": 91.4,
+    "reapo": 91.4
+   },
+   "metatool": {
+    "names": 61.1,
+    "oneline": 60.9,
+    "textgrad": 64.9,
+    "fapo": 70.7,
+    "reapo": 75.0
+   }
+  }
+ },
+ "table8_metatool_topk": {
+  "names": [
+   77.4,
+   83.5
+  ],
+  "oneline": [
+   78.0,
+   82.3
+  ],
+  "gepa": [
+   79.8,
+   82.9
+  ],
+  "textgrad": [
+   81.8,
+   85.2
+  ],
+  "fapo": [
+   86.6,
+   88.2
+  ],
+  "reapo": [
+   90.4,
+   91.5
+  ]
+ },
+ "logloss_clinc": {
+  "names": 0.467,
+  "oneline": 0.641
+ },
+ "crosslingual": {
+  "sw-KE": {
+   "names": 59.2,
+   "oneline": 63.9,
+   "library_min": 63.6,
+   "library_max": 64.2
+  },
+  "am-ET": {
+   "names": 70.8,
+   "oneline": 73.9,
+   "library_min": 73.4,
+   "library_max": 75.0
+  }
+ },
+ "fig2_panel_d": {
+  "items": 61,
+  "oneline_correct": 23,
+  "reapo_correct": 56,
+  "fixed": 35,
+  "broken": 2,
+  "heldout_acc_oneline": 58.6,
+  "heldout_acc_reapo": 74.2
+ },
+ "table7_budget": {
+  "mipro": {
+   "billed_usd": [
+    0.08,
+    0.23
+   ],
+   "opt_llm_usd": [
+    3.37,
+    5.32
+   ],
+   "opt_llm_messages": [
+    41,
+    41
+   ]
+  },
+  "gepa": {
+   "billed_usd": [
+    0.73,
+    2.1
+   ],
+   "opt_llm_usd": [
+    0.93,
+    5.95
+   ],
+   "opt_llm_messages": [
+    37,
+    53
+   ]
+  },
+  "textgrad": {
+   "billed_usd": [
+    0.95,
+    2.75
+   ],
+   "opt_llm_usd": [
+    6.87,
+    10.46
+   ],
+   "opt_llm_messages": [
+    102,
+    180
+   ]
+  },
+  "trace": {
+   "billed_usd": [
+    0.77,
+    2.0
+   ],
+   "opt_llm_usd": [
+    1.63,
+    2.81
+   ],
+   "opt_llm_messages": [
+    19,
+    30
+   ]
+  },
+  "reapo": {
+   "billed_usd": [
+    0.18,
+    0.71
+   ],
+   "opt_llm_usd": [
+    0.52,
+    1.3
+   ]
+  },
+  "fapo": {
+   "billed_usd": [
+    0.71,
+    2.92
+   ],
+   "opt_llm_usd": [
+    3.46,
+    9.78
+   ]
+  }
+ },
+ "table5_jev_mean_gain_over_names": {
+  "oneline": 3.49,
+  "textgrad": 5.37,
+  "fapo": 7.22,
+  "reapo": 8.84
+ }
+}

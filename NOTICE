@@ -1,0 +1,4 @@
+The files under adapters/fapo/tenant/ follow the tenant document structure required by
+Fully Automated Prompt Optimization (FAPO),
+https://github.com/cisco-foundation-ai/fully-automated-prompt-optimization (commit 9ee886e),
+which is licensed under the Apache License, Version 2.0. FAPO's own code is not included here.
