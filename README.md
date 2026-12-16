@@ -7,6 +7,9 @@ options, each with a one-line description, and returns a probability for every o
 instruction and the option descriptions. The decision model is Jev 1.14 on OpenRouter. There are five datasets
 (MTOP, Banking77, CLINC150, MASSIVE, MetaTool), and every optimizer starts from the same one-line descriptions.
 
+To optimize the descriptions of your own router, tool selector or intent classifier, use the Claude Code skill in
+`skills/optimize-decision-descriptions/` (see [Use it as a Claude Code skill](#use-it-as-a-claude-code-skill)).
+
 The repository contains:
 
 - `decision_opt/`: the shared scorer. It builds the decision requests, shuffles the option order per item, caches
@@ -18,6 +21,8 @@ The repository contains:
 - `data/`: for each dataset, the splits (as item ids), the one-line descriptions and instruction, each optimizer's
   final set, and every per-item score file (held-out, fresh, transfer).
 - `paper/`: the scripts for the paper's tables and figures, and a check that they reproduce the paper's numbers.
+- `skills/optimize-decision-descriptions/`: a Claude Code skill that runs these adapters on your own options and
+  labelled requests, with a converter to this repository's dataset format and a review script.
 
 ## The ten optimizers
 
@@ -143,6 +148,29 @@ tests check the glue only:
 The decision model is pinned to `typesafe/jev-1.14` on OpenRouter with provider fallbacks disabled. The scorer
 rejects any response served by another model. Option texts are sent as `name: description` under neutral keys
 (`o000`, `o001`, ...).
+
+## Use it as a Claude Code skill
+
+`skills/optimize-decision-descriptions/` is a [Claude Code](https://claude.com/claude-code) skill. It walks through the
+ten-point checklist on your own data: it converts your options and labelled requests into the format of `data/<ds>/`
+(`scripts/make_dataset.py`), splits them once, runs the dry run, then a real run under a spend cap, scores the
+held-out set and reviews every accepted edit (`scripts/compare_sets.py`). It asks before any paid call and never
+writes keys to files.
+
+Install it for all your projects, or for one project, by copying or linking the folder:
+
+```
+# macOS / Linux
+mkdir -p ~/.claude/skills && ln -s "$PWD/skills/optimize-decision-descriptions" ~/.claude/skills/
+# Windows (cmd), a junction instead of a link
+mklink /J "%USERPROFILE%\.claude\skills\optimize-decision-descriptions" "%CD%\skills\optimize-decision-descriptions"
+# one project only: copy it into that project's .claude/skills/
+cp -r skills/optimize-decision-descriptions <project>/.claude/skills/
+```
+
+Then ask Claude Code, for example, "optimize my tool selector's option descriptions with ReAPO". Your own datasets
+need no code change: any folder under `data/` (or under `DOPT_DATA`) that holds a `dataset.json` is accepted as
+`--ds <folder name>` by every adapter, the scorer and `decision_opt.evaluate`.
 
 ## Reproducing the paper's numbers
 

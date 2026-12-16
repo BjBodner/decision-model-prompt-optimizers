@@ -19,7 +19,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = Path(os.environ.get("DOPT_DATA", REPO / "data"))
-DATASETS = ["mtop", "b77", "clinc", "massive", "metatool"]
+PAPER_DATASETS = ["mtop", "b77", "clinc", "massive", "metatool"]
+# Your own datasets: any other folder under DATA with a dataset.json (see skills/optimize-decision-descriptions).
+DATASETS = PAPER_DATASETS + sorted({f.parent.name for f in DATA.glob("*/dataset.json")} - set(PAPER_DATASETS))
 
 
 def dry() -> bool:

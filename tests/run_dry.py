@@ -28,7 +28,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-DS = os.environ.get("DOPT_TEST_DS", "b77")
+DS = os.environ.get("DOPT_TEST_DS", "b77")                       # or a dataset of your own
+DATA = Path(os.environ.get("DOPT_DATA", REPO / "data"))
 KEYS = ("OPENROUTER_API_KEY", "OPENROUTER_API_KEY_FILE", "GEMINI_API_KEY", "PERPLEXITY_API_KEY", "ANTHROPIC_API_KEY",
         "OPENAI_API_KEY")
 
@@ -71,7 +72,7 @@ def result_ok(runs, fw):
     if not f.exists():
         return False, "no result.json"
     r = json.loads(f.read_text(encoding="utf-8"))
-    names = json.loads((REPO / "data" / DS / "dataset.json").read_text(encoding="utf-8"))["names"]
+    names = json.loads((DATA / DS / "dataset.json").read_text(encoding="utf-8"))["names"]
     if set(r["descriptions"]) != set(names) or not r["instruction"]:
         return False, "result.json lacks options or the instruction"
     if not r.get("dry"):

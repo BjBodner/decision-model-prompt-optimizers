@@ -105,16 +105,26 @@ REQUEST = {"b77": "customer's banking request", "mtop": "user's request to a voi
            "metatool": "user's request that one tool should handle"}
 
 
+def wording(ds):
+    """(dataset label, what a request is): the paper's wording, or dataset.json's `label` and optional `request` for a
+    dataset of your own."""
+    if ds in LABEL:
+        return LABEL[ds], REQUEST[ds]
+    card = C.jread(C.data.DATA / ds / "dataset.json")
+    return card["label"], card.get("request", "user's request")
+
+
 def render(text, ds, n):
     """Banking77 wording -> the target dataset. Identity for ds == 'b77'."""
     if ds == "b77":
         return text
-    t = text.replace("A customer's banking request.", f"A {REQUEST[ds]}.")
-    t = t.replace("customer's banking request", REQUEST[ds]).replace("banking request", "request")
+    label, request = wording(ds)
+    t = text.replace("A customer's banking request.", f"A {request}.")
+    t = t.replace("customer's banking request", request).replace("banking request", "request")
     t = t.replace("customer request", "user request").replace("customer text", "request text")
-    t = t.replace("Banking77 customer-service intents", f"{LABEL[ds]} options")
-    t = t.replace("Banking77 intents", f"{LABEL[ds]} options")
-    t = t.replace("Banking77", LABEL[ds])
+    t = t.replace("Banking77 customer-service intents", f"{label} options")
+    t = t.replace("Banking77 intents", f"{label} options")
+    t = t.replace("Banking77", label)
     return re.sub(r"(?<![\w.$])77(?![\w.%])", str(n), t)        # whole number only (not the id b77dm)
 
 
@@ -172,7 +182,7 @@ def build(R, work: Path, n_train: int):
     f.write_text(render(f.read_text(encoding="utf-8"), R.ds, len(names)), encoding="utf-8")
     (work / "brief.md").write_text(render((GLUE / "brief.md").read_text(encoding="utf-8"), R.ds, len(names)),
                                    encoding="utf-8")
-    log(f"built gym project in {work}: {len(evals)} training datapoints, {len(names)} options ({LABEL[R.ds]})")
+    log(f"built gym project in {work}: {len(evals)} training datapoints, {len(names)} options ({wording(R.ds)[0]})")
     return items
 
 
@@ -292,7 +302,7 @@ def finish(R, work: Path, a, exit_code, secs):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--ds", required=True, choices=list(LABEL))
+    ap.add_argument("--ds", required=True, choices=C.data.DATASETS)
     ap.add_argument("--rounds", type=int, default=5, help="ReAPO rounds after the round-0 baseline (default 5)")
     ap.add_argument("--n-train", type=int, default=0, help="training subsample for smoke tests (0 = all 500)")
     ap.add_argument("--budget", type=float, default=5.0, help="Claude Code session budget, USD at list price")

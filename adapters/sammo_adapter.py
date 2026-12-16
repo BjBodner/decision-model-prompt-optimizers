@@ -102,9 +102,9 @@ import importlib.metadata as _md
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from decision_opt import writer as HW                            # noqa: E402  (stdlib only)
+from decision_opt.data import DATASETS                           # noqa: E402  (stdlib only)
 
 FW = "sammo"
-DATASETS = ["mtop", "b77", "clinc", "massive", "metatool"]
 SCORER_PY = os.environ.get("DOPT_SCORER_PYTHON", sys.executable)
 RUNS = Path(os.environ.get("DOPT_RUNS", REPO / "runs"))
 ENV = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONPATH=str(REPO))

@@ -80,9 +80,9 @@ from promptolution.utils.templates import PROMPT_VARIATION_TEMPLATE
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from decision_opt import writer as HW                            # noqa: E402  (stdlib only)
+from decision_opt.data import DATASETS                           # noqa: E402  (stdlib only)
 
 FW = "evoprompt"
-DATASETS = ["mtop", "b77", "clinc", "massive", "metatool"]
 SCORER_PY = os.environ.get("DOPT_SCORER_PYTHON", sys.executable)
 RUNS = Path(os.environ.get("DOPT_RUNS", REPO / "runs"))
 DS, G = None, None                                               # set by configure()

@@ -111,16 +111,26 @@ REQUEST = {"b77": "customer's banking request", "mtop": "user's request to a voi
            "metatool": "user's request that one tool should handle"}
 
 
+def wording(ds):
+    """(dataset label, what a request is): the paper's wording, or dataset.json's `label` and optional `request` for a
+    dataset of your own."""
+    if ds in LABEL:
+        return LABEL[ds], REQUEST[ds]
+    card = C.jread(C.data.DATA / ds / "dataset.json")
+    return card["label"], card.get("request", "user's request")
+
+
 def render(text, ds, n):
     """Banking77 wording -> the target dataset. Identity for ds == 'b77'."""
     if ds == "b77":
         return text
-    t = text.replace("A customer's banking request.", f"A {REQUEST[ds]}.")
-    t = t.replace("customer's banking request", REQUEST[ds]).replace("banking request", "request")
+    label, request = wording(ds)
+    t = text.replace("A customer's banking request.", f"A {request}.")
+    t = t.replace("customer's banking request", request).replace("banking request", "request")
     t = t.replace("customer request", "user request").replace("customer text", "request text")
-    t = t.replace("Banking77 customer-service intents", f"{LABEL[ds]} options")
-    t = t.replace("Banking77 intents", f"{LABEL[ds]} options")
-    t = t.replace("Banking77", LABEL[ds])
+    t = t.replace("Banking77 customer-service intents", f"{label} options")
+    t = t.replace("Banking77 intents", f"{label} options")
+    t = t.replace("Banking77", label)
     return re.sub(r"(?<![\w.$])77(?![\w.%])", str(n), t)
 
 

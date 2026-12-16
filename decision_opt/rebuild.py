@@ -149,7 +149,7 @@ BUILD = {"mtop": build_mtop, "b77": build_b77, "clinc": build_clinc, "massive": 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ds", required=True, choices=data.DATASETS)
+    ap.add_argument("--ds", required=True, choices=data.PAPER_DATASETS)
     ap.add_argument("--src", help="folder with the public files (default: the Hugging Face hub cache)")
     ap.add_argument("--locales", action="store_true", help="MASSIVE: also the sw-KE / am-ET held-out texts")
     ap.add_argument("--check-only", action="store_true", help="verify the hashes, write nothing")
